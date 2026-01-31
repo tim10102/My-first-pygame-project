@@ -33,7 +33,6 @@ def main():
     player = Player(SCREEN_WIDTH/2 , SCREEN_HEIGHT/2)
 
     while(1):
-
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -46,6 +45,12 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.kill()
+
         for obj in drawable:
             obj.draw(screen)
         #drawable.draw(screen)
